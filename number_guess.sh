@@ -22,9 +22,18 @@ else
 fi
 
 # start game function
-# ask for user input
-# error if input not integer, print message
-
-# print message if lower or higher
-
-# if guessed correctly, print number of tries and what the secret number was
+game() {
+  # Generate secret number between 1 and 1000
+  SECRET_NUMBER=$((RANDOM % 1000 + 1))
+  # ask for user input
+  echo "Guess the secret number between 1 and 1000: "
+  read GUESS
+  # error if input not integer, print message
+  if [[ ! $GUESS =~ ^[0-9]+$ ]]
+  then
+    echo "That is not an integer, guess again: "
+  fi 
+  # print message if lower or higher
+  # if guessed correctly, print number of tries and what the secret number was
+}
+game()
