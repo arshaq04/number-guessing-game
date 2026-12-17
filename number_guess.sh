@@ -32,8 +32,21 @@ game() {
   if [[ ! $GUESS =~ ^[0-9]+$ ]]
   then
     echo "That is not an integer, guess again: "
-  fi 
-  # print message if lower or higher
-  # if guessed correctly, print number of tries and what the secret number was
+  fi
+
+  while [[ ! $GUESS = $SECRET_NUMBER ]]
+  do
+    # print message if lower or higher
+    if [[ $GUESS < $SECRET_NUMBER ]]
+    then
+      echo "It's lower than that, guess again: "
+    elif [[ $GUESS > $SECRET_NUMBER ]]
+    then
+      echo "It's higher than that, guess again: "
+      # if guessed correctly, print number of tries and what the secret number was
+    else
+      echo "You guessed it in $BEST_GAME tries. The secret number was $SECRET_NUMBER. Nice job!"
+    fi
+  done
 }
-game()
+game
