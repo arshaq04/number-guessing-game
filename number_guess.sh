@@ -2,7 +2,7 @@
 PSQL="psql --username=freecodecamp --dbname=number_guess -t --no-align -c"
 
 # prompts for username
-echo "Enter your username: "
+echo "Enter your username:"
 read -r ENTER_USERNAME
 # use data query to retrive user info
 USER_EXISTS=$($PSQL "SELECT username FROM users WHERE username = '$ENTER_USERNAME'")
@@ -11,6 +11,7 @@ if [[ -z $USER_EXISTS ]]
 then
   # insert into the database
   $PSQL "INSERT INTO users(username) VALUES('$ENTER_USERNAME');"
+  USER_ID=$($PSQL "SELECT user_id FROM users WHERE username = '$ENTER_USERNAME'")
   # if doesn't exist welcome message with username entered
   echo -e "Welcome, $ENTER_USERNAME! It looks like this is your first time here.\n"
 else
@@ -32,37 +33,32 @@ echo "Guess the secret number between 1 and 1000: "
 # start game function
 game() {
   GUESSES=0
-  # ask for user input
-  read GUESS
-  while [[ $GUESS -ne $SECRET_NUMBER ]]
+  read -r GUESS
+
+  while true
   do
-    if [[ $GUESS =~ ^[0-9]+$ ]]
+    if [[ ! $GUESS =~ ^[0-9]+$ ]]
     then
-      if [[ $GUESS -gt $SECRET_NUMBER ]]
-      then
-        ((GUESSES++))
-        # print message if lower or higher
-        echo "It's lower than that, guess again: "
-        read GUESS
-      elif [[ $GUESS -lt $SECRET_NUMBER ]]
-      then
-        ((GUESSES++))
-        echo "It's higher than that, guess again: "
-        read GUESS
-      else
-        ((GUESSES++))
-      fi
+      echo "That is not an integer, guess again: "
+      read -r GUESS
+    elif [[ $GUESS -gt $SECRET_NUMBER ]]
+    then
+      ((GUESSES++))
+      echo "It's lower than that, guess again: "
+      read -r GUESS
+    elif [[ $GUESS -lt $SECRET_NUMBER ]]
+    then
+      ((GUESSES++))
+      echo "It's higher than that, guess again: "
+      read -r GUESS
     else
-      if [[ ! $GUESS =~ ^[0-9]+$ ]]
-      then
-        # error if input not integer, print message
-        echo "That is not an integer, guess again: "
-      fi
-      read GUESS
+      ((GUESSES++))
+      break
     fi
   done
-  # if guessed correctly, print number of tries and what the secret number was
+
   echo "You guessed it in $GUESSES tries. The secret number was $SECRET_NUMBER. Nice job!"
+
   RESULTS=$($PSQL "INSERT INTO games(user_id, number_of_guesses) VALUES($USER_ID, $GUESSES)")
 }
 game
