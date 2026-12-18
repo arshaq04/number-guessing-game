@@ -131,6 +131,35 @@ ALTER TABLE ONLY public.users ALTER COLUMN user_id SET DEFAULT nextval('public.u
 --
 
 INSERT INTO public.games VALUES (6, 8, 8);
+INSERT INTO public.games VALUES (15, 906, 9);
+INSERT INTO public.games VALUES (16, 530, 10);
+INSERT INTO public.games VALUES (15, 258, 11);
+INSERT INTO public.games VALUES (15, 227, 12);
+INSERT INTO public.games VALUES (15, 279, 13);
+INSERT INTO public.games VALUES (17, 98, 14);
+INSERT INTO public.games VALUES (18, 207, 15);
+INSERT INTO public.games VALUES (17, 954, 16);
+INSERT INTO public.games VALUES (17, 150, 17);
+INSERT INTO public.games VALUES (17, 292, 18);
+INSERT INTO public.games VALUES (19, 516, 19);
+INSERT INTO public.games VALUES (20, 327, 20);
+INSERT INTO public.games VALUES (19, 635, 21);
+INSERT INTO public.games VALUES (19, 728, 22);
+INSERT INTO public.games VALUES (19, 350, 23);
+INSERT INTO public.games VALUES (21, 219, 24);
+INSERT INTO public.games VALUES (21, 898, 25);
+INSERT INTO public.games VALUES (22, 896, 26);
+INSERT INTO public.games VALUES (22, 669, 27);
+INSERT INTO public.games VALUES (21, 758, 28);
+INSERT INTO public.games VALUES (21, 163, 29);
+INSERT INTO public.games VALUES (21, 81, 30);
+INSERT INTO public.games VALUES (23, 344, 31);
+INSERT INTO public.games VALUES (23, 84, 32);
+INSERT INTO public.games VALUES (24, 454, 33);
+INSERT INTO public.games VALUES (24, 605, 34);
+INSERT INTO public.games VALUES (23, 581, 35);
+INSERT INTO public.games VALUES (23, 801, 36);
+INSERT INTO public.games VALUES (23, 787, 37);
 
 
 --
@@ -139,20 +168,30 @@ INSERT INTO public.games VALUES (6, 8, 8);
 
 INSERT INTO public.users VALUES (6, 'Dan');
 INSERT INTO public.users VALUES (14, 'Arshaq');
+INSERT INTO public.users VALUES (15, 'user_1797629561069');
+INSERT INTO public.users VALUES (16, 'user_1797629561068');
+INSERT INTO public.users VALUES (17, 'user_1797629598348');
+INSERT INTO public.users VALUES (18, 'user_1797629598347');
+INSERT INTO public.users VALUES (19, 'user_1797629704126');
+INSERT INTO public.users VALUES (20, 'user_1797629704125');
+INSERT INTO public.users VALUES (21, 'user_1797629982637');
+INSERT INTO public.users VALUES (22, 'user_1797629982636');
+INSERT INTO public.users VALUES (23, 'user_1797630204025');
+INSERT INTO public.users VALUES (24, 'user_1797630204024');
 
 
 --
 -- Name: games_game_id_seq; Type: SEQUENCE SET; Schema: public; Owner: freecodecamp
 --
 
-SELECT pg_catalog.setval('public.games_game_id_seq', 8, true);
+SELECT pg_catalog.setval('public.games_game_id_seq', 37, true);
 
 
 --
 -- Name: users_user_id_seq; Type: SEQUENCE SET; Schema: public; Owner: freecodecamp
 --
 
-SELECT pg_catalog.setval('public.users_user_id_seq', 14, true);
+SELECT pg_catalog.setval('public.users_user_id_seq', 24, true);
 
 
 --
