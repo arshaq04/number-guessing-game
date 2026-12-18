@@ -18,7 +18,12 @@ else
   BEST_GAME=$($PSQL "SELECT MIN(number_of_guesses) FROM games WHERE user_id = $USER_ID")
   GAMES_PLAYED=$($PSQL "SELECT COUNT(*) FROM games WHERE user_id = $USER_ID")
   # if exists welcome message with username, games played and best number of guesses
-  echo -e "\nWelcome back, $ENTER_USERNAME! You have played $GAMES_PLAYED games, and your best game took $BEST_GAME guesses.\n"
+  if [[ -z $BEST_GAME ]] 
+  then
+    echo -e "\nWelcome back, $ENTER_USERNAME! You have played $GAMES_PLAYED games, and your best game took 0 guesses.\n"
+  else
+    echo -e "\nWelcome back, $ENTER_USERNAME! You have played $GAMES_PLAYED games, and your best game took $BEST_GAME guesses.\n"
+  fi
 fi
 
 # Generate secret number between 1 and 1000
@@ -58,5 +63,6 @@ game() {
   done
   # if guessed correctly, print number of tries and what the secret number was
   echo "You guessed it in $GUESSES tries. The secret number was $SECRET_NUMBER. Nice job!"
+  RESULTS=$($PSQL "INSERT INTO games(user_id, number_of_guesses) VALUES($USER_ID, $GUESSES)")
 }
 game
