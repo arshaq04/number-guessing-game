@@ -21,32 +21,42 @@ else
   echo -e "\nWelcome back, $ENTER_USERNAME! You have played $GAMES_PLAYED games, and your best game took $BEST_GAME guesses.\n"
 fi
 
+# Generate secret number between 1 and 1000
+SECRET_NUMBER=$((RANDOM % 1000 + 1))
+echo "Guess the secret number between 1 and 1000: "
 # start game function
 game() {
-  # Generate secret number between 1 and 1000
-  SECRET_NUMBER=$((RANDOM % 1000 + 1))
+  GUESSES=0
   # ask for user input
-  echo "Guess the secret number between 1 and 1000: "
   read GUESS
-  # error if input not integer, print message
-  if [[ ! $GUESS =~ ^[0-9]+$ ]]
-  then
-    echo "That is not an integer, guess again: "
-  fi
-
-  while [[ ! $GUESS = $SECRET_NUMBER ]]
+  while [[ $GUESS -ne $SECRET_NUMBER ]]
   do
-    # print message if lower or higher
-    if [[ $GUESS < $SECRET_NUMBER ]]
+    if [[ $GUESS =~ ^[0-9]+$ ]]
     then
-      echo "It's lower than that, guess again: "
-    elif [[ $GUESS > $SECRET_NUMBER ]]
-    then
-      echo "It's higher than that, guess again: "
-      # if guessed correctly, print number of tries and what the secret number was
+      if [[ $GUESS -gt $SECRET_NUMBER ]]
+      then
+        ((GUESSES++))
+        # print message if lower or higher
+        echo "It's lower than that, guess again: "
+        read GUESS
+      elif [[ $GUESS -lt $SECRET_NUMBER ]]
+      then
+        ((GUESSES++))
+        echo "It's higher than that, guess again: "
+        read GUESS
+      else
+        ((GUESSES++))
+      fi
     else
-      echo "You guessed it in $BEST_GAME tries. The secret number was $SECRET_NUMBER. Nice job!"
+      if [[ ! $GUESS =~ ^[0-9]+$ ]]
+      then
+        # error if input not integer, print message
+        echo "That is not an integer, guess again: "
+      fi
+      read GUESS
     fi
   done
+  # if guessed correctly, print number of tries and what the secret number was
+  echo "You guessed it in $GUESSES tries. The secret number was $SECRET_NUMBER. Nice job!"
 }
 game
